@@ -5,6 +5,8 @@ This library tries to simplify classic JDBC API.
 Features
 * named parameters
 * annotations for field mapping
+* mapping to nested properties
+* scalar queries
 * auto closing for ResultSet / PreparedStatement / CallableStatement
 * LOB handling
 * java.time API
