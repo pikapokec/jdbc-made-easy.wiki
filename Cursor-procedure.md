@@ -1,4 +1,4 @@
-### Procedure which returns SYS_REFCURSOR throught out parameter:
+### Procedure which returns SYS_REFCURSOR through out parameter:
 
 ```
 Procedure P_RefCursor(
