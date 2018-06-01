@@ -68,3 +68,26 @@ List<TestEntity> lst = new EasyCallForStoredProcedure<>(
 		)
 		.executeAsList(cursor);
 ```
+
+* Nested properties
+```
+		List<TestSelectNested> lst = new EasyCallForStoredProcedure<>(
+				"pckTestEasyJDBC.F_RefCursor",
+				connection,
+				TestSelectNested.class,
+				OracleParameterFactory.numberParameter("inNumber",BigDecimal.ONE),
+				OracleParameterFactory.stringParameter("inText","It is a test!"),
+				OracleParameterFactory.dateParameter("inDate",new Date()),
+				inoutNumber,inoutText,inoutDate,
+				outNumber, outText, outDate,
+				cursor)
+				.setOtherClassFields(
+						EasyColumnClassFieldFactory.nested("SOME_STRING","someString"),
+						EasyColumnClassFieldFactory.nested("JUST_DATE","twice.data.data.justDate"),
+						EasyColumnClassFieldFactory.nested("SOME_INTEGER","twice.data.data.someInteger"),
+						EasyColumnClassFieldFactory.nested("CURRENCY","once.data.currency"),
+						EasyColumnClassFieldFactory.nestedEnumeration("STATUS","once.data.status",EnumTypes.class,"statusFactory"),
+						EasyColumnClassFieldFactory.nested("TS","once.data.pointInTime")
+				)
+				.executeAsList(cursor);
+```
