@@ -1,4 +1,4 @@
-### Oracle function that returns SYS$REF_CURSOR.
+### Oracle function that returns SYS_REFCURSOR:
 ```
 Function F_RefCursor(
   inNumber      in Number,
