@@ -17,7 +17,7 @@ DatabaseUtils u = new DatabaseUtils();
 Connection c = null;
 try
 {
-   u.createSource(prop.getProperty("username"), prop.getProperty("password"), prop.getProperty("url"));
+   u.createSource("username", "password", "url");
    c = u.newConnection();
    ... some code ...
 }
