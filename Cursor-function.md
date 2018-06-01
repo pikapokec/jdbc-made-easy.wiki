@@ -45,3 +45,26 @@ System.out.println("\toutDate " + outDate.value);
 for (TestEntity a : lst)
 	System.out.println("\t"+a);
 ```
+
+* Case with no POJO annotations
+```
+List<TestEntity> lst = new EasyCallForStoredProcedure<>(
+		"pckTestEasyJDBC.F_RefCursor",
+		connection,
+		TestEntity.class,
+		OracleParameterFactory.numberParameter("inNumber",BigDecimal.ONE),
+		OracleParameterFactory.stringParameter("inText","It is a test!"),
+		OracleParameterFactory.dateParameter("inDate",new Date()),
+		inoutNumber,inoutText,inoutDate,
+		outNumber, outText, outDate,
+		cursor)
+		.setOtherClassFields(
+				EasyColumnClassFieldFactory.standard("SOME_STRING","someString"),
+				EasyColumnClassFieldFactory.standard("JUST_DATE","justDate"),
+				EasyColumnClassFieldFactory.standard("SOME_INTEGER","someInteger"),
+				EasyColumnClassFieldFactory.standard("CURRENCY","currency"),
+				EasyColumnClassFieldFactory.enumeration("STATUS","status",EnumTypes.class,"statusFactory"),
+				EasyColumnClassFieldFactory.standard("TS","pointInTime")
+		)
+		.executeAsList(cursor);
+```
