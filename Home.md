@@ -11,7 +11,7 @@ Features
 * fluent syntax.
 
 ### Usage
-With the `DatabaseUtils` you can create a pool connection. Every `newConnection()` sets auto commit to false.
+With the `test/DatabaseUtils.java` you can create a pool connection. Every `newConnection()` sets auto commit to false.
 ````
 DatabaseUtils u = new DatabaseUtils();
 Connection c = null;
